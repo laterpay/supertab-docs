@@ -91,6 +91,33 @@ Use this method for environments without ES module support. The script `supertab
     ```
 </CodeGroup>
 
+## Configuration options
+
+The `Supertab` constructor accepts an options object:
+
+<ParamField path="clientId" type="string" required>
+    Your Website's `clientId` (see [Prerequisites](#prerequisites)).
+</ParamField>
+
+<ParamField path="disableAnalytics" type="boolean" default={false}>
+    When `true`, Supertab.js loads no external analytics: neither Google Tag Manager (or the Google Analytics tags it delivers) nor PostHog (including session recording). No analytics events, user identification or session recordings are sent.
+</ParamField>
+
+```javascript Disabling analytics
+const supertabClient = new Supertab({
+    clientId: "test_client.X",
+    disableAnalytics: true,
+});
+```
+
+<Note>
+    `disableAnalytics` is available from Supertab.js v3.72.0. The CDN `v3` path and `loadSupertab()` pick it up automatically.
+
+    Analytics are set up when the first `Supertab` instance on a page is created, and once disabled they stay disabled for that page. If you create more than one instance, set `disableAnalytics: true` on every one of them.
+
+    Error reporting (Sentry) is not affected by this option.
+</Note>
+
 ## Versioning
 
 CDN URLs are versioned. Using `v3` automatically loads the latest `3.x.x` version (patch and minor releases). Breaking changes are released as new major versions.

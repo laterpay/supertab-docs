@@ -20,7 +20,7 @@ Supertab uses a service called Svix to manage our webhook infrastructure.
 ### Consuming Webhook Events
 
 1. **Set Up Your Webhook Endpoint:** Create an endpoint in your application that can handle POST requests. This endpoint should be publicly accessible and able to process the incoming webhook payload.
-2. **Register Your Webhook** Navigate to _Webhooks_ in the Business Portal and click _Add Endpoint_. Enter your enpoint URL and select the events you wish to subscribe to.
+2. **Register Your Webhook** Navigate to _Webhooks_ in the Business Portal and click _Add Endpoint_. Enter your endpoint URL and select the events you wish to subscribe to.
 3. **Receive and Validate Webhook Events:** When an event occurs, Supertab will send a POST request to your webhook endpoint with the event payload. You should validate the request to ensure it is genuinely from Supertab. There is detailed documentation on how to do this on the [Svix website](https://docs.svix.com/receiving/verifying-payloads/why). The signing key is available in the Business Portal under the specific endpoint you created in the _Webhooks_ section.
 
 ### Event Versioning
